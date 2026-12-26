@@ -74,7 +74,7 @@ a black box.
 ## Quick start
 
 ```bash
-git clone https://github.com/yavar0011/data-quality-checker.git
+git clone https://github.com/thehosseinzarei/data-quality-checker.git
 cd data-quality-checker
 pip install -r requirements.txt
 
@@ -233,7 +233,7 @@ problem type, constant-column flagging, and report rendering.
 working with big data, Python automation and SQL reporting, with a
 background in financial data.
 
-Portfolio: [yavar0011.github.io](https://yavar0011.github.io/)
+Portfolio: [thehosseinzarei.github.io](https://thehosseinzarei.github.io/)
 
 ## License
 
