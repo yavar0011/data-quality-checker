@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Quality Report - sample_orders_messy.csv</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         margin: 0; padding: 2rem 1rem; background: #f6f7f9; color: #1f2430; }
+  main { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 12px;
+          padding: 2rem; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+  h1 { font-size: 1.4rem; margin: 0 0 .25rem; }
+  h2 { font-size: 1.1rem; margin: 2rem 0 .75rem; }
+  .meta { color: #667085; font-size: .9rem; }
+  .score { display: flex; align-items: center; gap: 1.25rem; margin: 1.5rem 0; }
+  .badge { width: 110px; height: 110px; border-radius: 50%; flex: none;
+            border: 8px solid #d97706; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; }
+  .badge b { font-size: 1.9rem; color: #d97706; line-height: 1; }
+  .badge span { font-size: .75rem; color: #667085; }
+  .grade { font-size: 1.2rem; font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; font-size: .88rem;
+           display: block; overflow-x: auto; }
+  th, td { border-bottom: 1px solid #e5e7eb; padding: .45rem .6rem;
+            text-align: left; white-space: nowrap; }
+  th { background: #f0f2f5; }
+  td.n, th.n { text-align: right; }
+  code { background: #f0f2f5; padding: .1rem .3rem; border-radius: 4px; }
+  footer { color: #667085; font-size: .85rem; margin-top: 2rem; }
+  a { color: #2563eb; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Data Quality Report</h1>
+  <p class="meta"><code>sample_orders_messy.csv</code> &middot; generated 2026-12-25 22:01</p>
+
+  <div class="score">
+    <div class="badge"><b>66.7</b><span>/ 100</span></div>
+    <div>
+      <div class="grade">Fair - needs attention</div>
+      <p class="meta">2,050 rows &times; 12 columns &middot;
+      155 missing cells (0.63%) &middot;
+      50 duplicate rows (2.44%)</p>
+    </div>
+  </div>
+
+  <h2>Scoring breakdown</h2>
+  <p class="meta">Score starts at 100. Each check deducts
+  <code>min(cap, affected share % &times; weight)</code> points
+  (constant columns cost a flat amount each).</p>
+  <table>
+    <tr><th>Check</th><th class="n">Count</th><th class="n">Denominator</th>
+    <th class="n">Affected share</th><th>Rule</th><th class="n">Deduction</th></tr>
+    <tr><td>Missing values</td><td class='n'>155</td><td class='n'>24,600</td><td class='n'>0.63%</td><td>min(20, share% x 5)</td><td class='n'>-3.15</td></tr><tr><td>Duplicate rows</td><td class='n'>50</td><td class='n'>2,050</td><td class='n'>2.44%</td><td>min(15, share% x 2)</td><td class='n'>-4.88</td></tr><tr><td>Numeric outliers (IQR)</td><td class='n'>35</td><td class='n'>6,085</td><td class='n'>0.58%</td><td>min(10, share% x 5)</td><td class='n'>-2.88</td></tr><tr><td>Type inconsistencies</td><td class='n'>40</td><td class='n'>6,125</td><td class='n'>0.65%</td><td>min(10, share% x 5)</td><td class='n'>-3.27</td></tr><tr><td>Invalid dates</td><td class='n'>35</td><td class='n'>2,050</td><td class='n'>1.71%</td><td>min(10, share% x 2.5)</td><td class='n'>-4.27</td></tr><tr><td>Invalid emails</td><td class='n'>45</td><td class='n'>1,990</td><td class='n'>2.26%</td><td>min(10, share% x 2.5)</td><td class='n'>-5.65</td></tr><tr><td>Inconsistent categories</td><td class='n'>80</td><td class='n'>6,120</td><td class='n'>1.31%</td><td>min(10, share% x 4)</td><td class='n'>-5.23</td></tr><tr><td>Negative values</td><td class='n'>15</td><td class='n'>6,085</td><td class='n'>0.25%</td><td>min(10, share% x 8)</td><td class='n'>-1.97</td></tr><tr><td>Constant / near-constant columns</td><td class='n'>1</td><td class='n'>12</td><td class='n'>8.33%</td><td>min(6, 2 per column)</td><td class='n'>-2.00</td></tr>
+  </table>
+
+  <h2>Column profile</h2>
+  <table>
+    <tr><th>Column</th><th>Type</th><th class="n">Missing</th><th class="n">Missing %</th>
+    <th class="n">Unique</th><th class="n">Cardinality %</th><th class="n">Min</th>
+    <th class="n">Median</th><th class="n">Max</th><th class="n">Outliers</th><th>Notes</th></tr>
+    <tr><td><code>order_id</code></td><td>text</td><td class='n'>0</td><td class='n'>0.00%</td><td class='n'>2,000</td><td class='n'>97.6%</td><td class='n'>-</td><td class='n'>-</td><td class='n'>-</td><td class='n'>0</td><td>-</td></tr><tr><td><code>customer_id</code></td><td>text</td><td class='n'>0</td><td class='n'>0.00%</td><td class='n'>493</td><td class='n'>24.0%</td><td class='n'>-</td><td class='n'>-</td><td class='n'>-</td><td class='n'>0</td><td>-</td></tr><tr><td><code>customer_name</code></td><td>text</td><td class='n'>40</td><td class='n'>1.95%</td><td class='n'>398</td><td class='n'>19.8%</td><td class='n'>-</td><td class='n'>-</td><td class='n'>-</td><td class='n'>0</td><td>-</td></tr><tr><td><code>email</code></td><td>email</td><td class='n'>60</td><td class='n'>2.93%</td><td class='n'>1,853</td><td class='n'>93.1%</td><td class='n'>-</td><td class='n'>-</td><td class='n'>-</td><td class='n'>0</td><td>45 invalid emails</td></tr><tr><td><code>order_date</code></td><td>date</td><td class='n'>0</td><td class='n'>0.00%</td><td class='n'>368</td><td class='n'>18.0%</td><td class='n'>-</td><td class='n'>-</td><td class='n'>-</td><td class='n'>0</td><td>35 invalid dates</td></tr><tr><td><code>product_category</code></td><td>categorical</td><td class='n'>30</td><td class='n'>1.46%</td><td class='n'>20</td><td class='n'>1.0%</td><td class='n'>-</td><td class='n'>-</td><td class='n'>-</td><td class='n'>0</td><td>80 casing variants</td></tr><tr><td><code>quantity</code></td><td>numeric</td><td class='n'>0</td><td class='n'>0.00%</td><td class='n'>5</td><td class='n'>0.2%</td><td class='n'>1.00</td><td class='n'>3.00</td><td class='n'>5.00</td><td class='n'>0</td><td>-</td></tr><tr><td><code>unit_price</code></td><td>numeric</td><td class='n'>0</td><td class='n'>0.00%</td><td class='n'>1,762</td><td class='n'>86.0%</td><td class='n'>60.00</td><td class='n'>119.91</td><td class='n'>180.00</td><td class='n'>0</td><td>-</td></tr><tr><td><code>total_amount</code></td><td>numeric</td><td class='n'>25</td><td class='n'>1.22%</td><td class='n'>1,839</td><td class='n'>90.8%</td><td class='n'>-478.05</td><td class='n'>251.57</td><td class='n'>92,969.43</td><td class='n'>35</td><td>15 negatives; 40 non-numeric</td></tr><tr><td><code>status</code></td><td>categorical</td><td class='n'>0</td><td class='n'>0.00%</td><td class='n'>4</td><td class='n'>0.2%</td><td class='n'>-</td><td class='n'>-</td><td class='n'>-</td><td class='n'>0</td><td>-</td></tr><tr><td><code>currency</code></td><td>text</td><td class='n'>0</td><td class='n'>0.00%</td><td class='n'>1</td><td class='n'>0.0%</td><td class='n'>-</td><td class='n'>-</td><td class='n'>-</td><td class='n'>0</td><td>constant (&#x27;EUR&#x27;)</td></tr><tr><td><code>country</code></td><td>categorical</td><td class='n'>0</td><td class='n'>0.00%</td><td class='n'>5</td><td class='n'>0.2%</td><td class='n'>-</td><td class='n'>-</td><td class='n'>-</td><td class='n'>0</td><td>-</td></tr>
+  </table>
+
+  <h2>Issues found</h2>
+  <table><tr><th>Column</th><th>Issue</th><th>Count</th><th>Examples</th></tr><tr><td><code>email</code></td><td>Invalid emails</td><td class='n'>45</td><td>anna.example.com, anna@example, anna@@example.com, @example.com, anna example@test.com</td></tr><tr><td><code>order_date</code></td><td>Invalid dates</td><td class='n'>35</td><td>32/01/2025, 2025-00-10, not-a-date, 2025-02-30, 2025-13-45</td></tr><tr><td><code>product_category</code></td><td>Inconsistent category casing/whitespace</td><td class='n'>80</td><td>CLOTHING, home, sports,  electronics , BOOKS</td></tr><tr><td><code>total_amount</code></td><td>IQR outliers</td><td class='n'>35</td><td>90,290.75, 20,190.44, -478.05, -425.01, 84,975.61</td></tr><tr><td><code>total_amount</code></td><td>Type inconsistencies (non-numeric text)</td><td class='n'>40</td><td>€1,589.85, €1,697.50, €1,307.25, €1,626.65, €1,023.70</td></tr><tr><td><code>total_amount</code></td><td>Negative values</td><td class='n'>15</td><td>-</td></tr><tr><td><code>currency</code></td><td>Constant column (always &#x27;EUR&#x27;)</td><td class='n'>1</td><td>-</td></tr></table>
+
+  <footer>Generated by data-quality-checker &middot;
+  <a href="https://thehosseinzarei.github.io/">Hossein - portfolio</a></footer>
+</main>
+</body>
+</html>

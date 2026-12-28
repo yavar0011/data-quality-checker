@@ -217,8 +217,10 @@ seen.
 python -m unittest discover -s tests -v
 ```
 
-Four tests cover: clean data scoring 100, detection of each injected
-problem type, constant-column flagging, and report rendering.
+Seven tests cover: clean data scoring 100, detection of each injected
+problem type, constant-column flagging, report rendering, semicolon-CSV
+delimiter sniffing (European Excel exports), pandas missing-value
+sentinels (`pd.NA` / `pd.NaT`), and duplicate column names.
 
 ## Possible extensions
 
